@@ -2,17 +2,19 @@
 
 My personal portfolio website for **SITE 1101: Principles of Information Systems** (Project 4, Fall 2026) at ADA University. It's a static site written in plain HTML and CSS and hosted on GitHub Pages.
 
-**Live site:** https://ByMaqa.github.io/REPO-NAME/ <!-- replace once the repo name is final -->
+**Live site:** https://bymaqa.github.io/portfolio-mahammad/about.html
 
 ## Pages
 
 | Page | File | Contents |
 |------|------|----------|
 | Home | `index.html` | Profile photo and short introduction |
-| About | `about.html` | Background, research on gaps between consecutive primes, Team 49 role, activities |
+| About | `about.html` | Interactive skill map, background, research on gaps between consecutive primes, Team 49 role, activities |
 | Projects | `projects.html` | SITE 1101 Team 49 projects 1–3, with the team's work and my own part listed separately |
 
 Every page shares the same navigation bar, and the footer links to this repository.
+
+The About page has a rhythm-game-style skill map with three checkpoints. Visitors can open each one by mouse or keyboard, and a progress bar tracks how many they've explored. Without JavaScript, all three checkpoints are still shown as plain text.
 
 ## Structure
 
@@ -23,6 +25,8 @@ Every page shares the same navigation bar, and the footer links to this reposito
 ├── projects.html     Projects page
 ├── css/
 │   └── site.css      Shared styles for all pages
+├── js/
+│   └── about.js      Skill map behaviour on the About page
 ├── images/           Profile and project photos
 └── README.md
 ```

@@ -6,6 +6,7 @@
   <title>Mahammad Hajili | About</title>
   <meta name="description" content="Background, research and activities of Mahammad Hajili.">
   <link rel="stylesheet" href="css/site.css">
+  <script src="js/about.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -26,13 +27,61 @@
   <main id="main" class="container">
     <section class="page-intro">
       <h1>About me</h1>
-      <p class="todo">In your own words, write a short opening paragraph about yourself.</p>
+      <p>I’m Mahammad Hajili, a student at ADA University. Outside my SITE 1101 team projects, I’ve been exploring a math question: how do the gaps between consecutive prime numbers vary? In SITE 1101, I led Team 49 and got to do a bit of everything, from building logic gates on a breadboard to helping students with MakeCode and programming a line-following robot.</p>
+    </section>
+
+    <!-- ========== SKILL MAP ==========
+         Works without JavaScript as a plain list.
+         js/about.js turns each title into a "note" button and adds the progress bar. -->
+    <section class="section" id="skill-map">
+      <h2>Skill map</h2>
+      <p class="prose">Three checkpoints from my work so far. Each one links to the full details.</p>
+
+      <div class="skill-map" data-skill-map>
+        <div class="skill-hud" data-hud hidden>
+          <p class="skill-hint">Click a note, or Tab to it and press Enter. Inside the map, keys 1, 2 and 3 work too. The bar shows how much of the map you've explored. It isn't a skill rating.</p>
+          <div class="skill-progress" data-progress role="progressbar" aria-label="Checkpoints explored" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+            <span class="skill-progress-fill" data-progress-fill></span>
+          </div>
+          <p class="skill-status" data-status aria-live="polite"></p>
+        </div>
+
+        <ol class="skill-track">
+          <li class="checkpoint" data-checkpoint>
+            <h3 class="checkpoint-title" data-title><span class="note" aria-hidden="true">1</span><span class="checkpoint-name">Prime-gap research</span></h3>
+            <div class="checkpoint-panel" id="checkpoint-primes" data-panel>
+              <p>Exploratory research on the gaps between consecutive prime numbers.</p>
+              <p><a href="https://github.com/ByMaqa/prime-gaps-research-thesis" target="_blank" rel="noopener">Research repository on GitHub</a> &middot; <a href="#research">More on this page</a></p>
+            </div>
+          </li>
+          <li class="checkpoint" data-checkpoint>
+            <h3 class="checkpoint-title" data-title><span class="note" aria-hidden="true">2</span><span class="checkpoint-name">Breadboard logic</span></h3>
+            <div class="checkpoint-panel" id="checkpoint-logic" data-panel>
+              <p>In SITE 1101 Project 1, I built the NOT and OR gates on a breadboard. Our team tested NOT, AND and OR gates against their truth tables.</p>
+              <p><a href="projects.html#project-1">See Project 1</a></p>
+            </div>
+          </li>
+          <li class="checkpoint" data-checkpoint>
+            <h3 class="checkpoint-title" data-title><span class="note" aria-hidden="true">3</span><span class="checkpoint-name">Robot programming</span></h3>
+            <div class="checkpoint-panel" id="checkpoint-robot" data-panel>
+              <p>In Project 3, I wrote our line-following robot's code with help from Selin Rahimli and fixed malfunctions during testing. The code uses a PD controller to steer along the edge of the line.</p>
+              <p><a href="projects.html#project-3">See Project 3</a></p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="skill-complete" data-complete hidden>
+          <p class="skill-complete-title">Track clear!</p>
+          <p>You've explored all three checkpoints. The full write-ups are on the <a href="projects.html">Projects page</a>.</p>
+          <button type="button" class="button button-outline" data-replay>Replay the track</button>
+        </div>
+      </div>
     </section>
 
     <section class="section prose" id="background">
       <h2>Background</h2>
       <p>I'm taking SITE 1101: Principles of Information Systems at ADA University.</p>
-      <p class="todo">Add your education and anything else about your background you want on a public page.</p>
+      <p>I’m a student at ADA University, where I’m taking SITE 1101: Principles of Information Systems. Working with Team 49 taught me how to coordinate lab sessions, work through problems with teammates, and explain technical ideas to students who were new to MakeCode.</p>
     </section>
 
     <section class="section prose" id="research">
@@ -40,10 +89,7 @@
       <p>I've been doing exploratory research on the gaps between consecutive prime numbers. A prime gap is the difference between one prime and the next. For example, 7 and 11 are consecutive primes, so the gap between them is 4.</p>
       <p>My research repository is on GitHub: <a href="https://github.com/ByMaqa/prime-gaps-research-thesis" target="_blank" rel="noopener">ByMaqa/prime-gaps-research-thesis</a>.</p>
       <!-- Only write what you actually did and saw. No made-up methods or results. -->
-      <p class="todo">Why did you start looking at prime gaps?</p>
-      <p class="todo">What did you actually do? For example: what tools you used, how far you went, and whether you worked by hand or with code.</p>
-      <p class="todo">What have you noticed, or what are you trying to find out? Include only things you really observed.</p>
-      <p class="todo">Is it ongoing? Is there anything written up you want to link?</p>
+      <p>The question I’m exploring is how much the gap can vary from one pair of consecutive primes to the next.</p>
     </section>
 
     <section class="section prose" id="site1101">
@@ -56,11 +102,6 @@
       </ul>
       <p><a href="projects.html">See the full projects</a></p>
     </section>
-
-    <section class="section prose" id="activities">
-      <h2>Skills and activities</h2>
-      <p class="todo">List any other activities, skills or qualifications you want to show. They don't have to be from this course.</p>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -68,8 +109,7 @@
       <p>&copy; 2026 Mahammad Hajili &middot; Built for SITE 1101</p>
       <ul class="footer-links">
         <li>
-          <!-- REPO LINK: replace REPO-NAME with the exact repository name -->
-          <a class="icon-link" href="https://github.com/ByMaqa/REPO-NAME" target="_blank" rel="noopener" aria-label="Source code of this website on GitHub">
+          <a class="icon-link" href="[https://github.com/ByMaqa/portfolio-mahammad](https://github.com/ByMaqa/portfolio-mahammad)" target="_blank" rel="noopener" aria-label="Source code of this website on GitHub">
             <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="6" cy="5" r="2.5"/>
               <circle cx="6" cy="19" r="2.5"/>
