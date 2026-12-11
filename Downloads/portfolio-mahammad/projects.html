@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mahammad Hajili | Projects</title>
+  <meta name="description" content="SITE 1101 Team 49 projects: logic gates, Hour of Code, and a line-following robot.">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Mahammad Hajili</a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="page-intro">
+      <h1>Projects</h1>
+      <p class="lead">These three SITE 1101 projects were done by Team 49: Mahammad Hajili (team leader), Selin Rahimli, Retaj Said and Ali Alizada. Each project lists what the team did and what I did myself.</p>
+    </section>
+
+    <!-- ========== PROJECT 1 ========== -->
+    <article class="project" id="project-1">
+      <figure class="project-media">
+        <!-- Replace this div with: <img src="images/project1.jpg" alt="Describe what the photo shows"> -->
+        <div class="photo-slot photo-slot--wide" role="img" aria-label="Project 1 photo placeholder">
+          <span>Project 1 photo or screenshot</span>
+          <code>images/project1.jpg</code>
+        </div>
+      </figure>
+      <div class="project-body">
+        <p class="eyebrow">Project 1</p>
+        <h2>Logic gates on a breadboard</h2>
+        <p>Team 49 built NOT, AND and OR logic gates on a breadboard and recorded a video testing each one against its truth table. The narration explains how the transistors carry out the logic.</p>
+
+        <h3>My part</h3>
+        <ul>
+          <li>Booked the lab and coordinated the team</li>
+          <li>Built the NOT and OR gates on the breadboard</li>
+          <li>Wrote our submission document</li>
+        </ul>
+
+        <h3>Team</h3>
+        <ul>
+          <li><strong>Selin Rahimli:</strong> reviewed the schematics, built the NOT and AND gates, helped test the circuits</li>
+          <li><strong>Retaj Said:</strong> built an AND gate, demonstrated every truth table on camera, edited the video</li>
+          <li><strong>Ali Alizada:</strong> wrote the explanation script, recorded the voiceover, built an OR gate</li>
+        </ul>
+
+        <ul class="video-links">
+          <li><a href="https://youtu.be/5MCAFuxGHAo" target="_blank" rel="noopener">Watch on YouTube</a></li>
+          <li><a href="https://vimeo.com/1236863391" target="_blank" rel="noopener">Watch on Vimeo</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ========== PROJECT 2 ========== -->
+    <article class="project" id="project-2">
+      <figure class="project-media">
+        <!-- Replace this div with: <img src="images/project2.jpg" alt="Describe what the photo shows">
+             Only use photos the students are comfortable being shown in. Don't list student names on this page. -->
+        <div class="photo-slot photo-slot--wide" role="img" aria-label="Project 2 photo placeholder">
+          <span>Project 2 photo or screenshot</span>
+          <code>images/project2.jpg</code>
+        </div>
+      </figure>
+      <div class="project-body">
+        <p class="eyebrow">Project 2 &middot; Hour of Code</p>
+        <h2>Intro to cybersecurity lesson</h2>
+        <p class="project-meta">3 December 2026 &middot; Nariman Narimanov District, Baku &middot; 10 students</p>
+        <p>We taught an introductory cybersecurity lesson to students of an independent olympiad mathematics tutor. The group has no computer science teaching of its own, and the students hadn't covered cybersecurity before, so we kept the explanations simple. We finished with a Microsoft MakeCode activity where they tested what they had learned, and everyone got a printed participation certificate.</p>
+        <p>The day didn't go to plan. A mix-up over the start time pushed us back an hour, it was raining, and the room had no projector. We showed the slides on a laptop, let the students work through the activity with us supervising, and still delivered the full lesson.</p>
+
+        <h3>My part</h3>
+        <ul>
+          <li>Found the tutoring group and arranged the class with them</li>
+          <li>Registered the event with my ADA email</li>
+          <li>Helped students during the MakeCode activity</li>
+        </ul>
+
+        <h3>Team</h3>
+        <ul>
+          <li><strong>Selin Rahimli:</strong> managed the participant list, printed the certificates, helped teach and answered questions</li>
+          <li><strong>Retaj Said:</strong> made the slides, recorded and edited the video</li>
+          <li><strong>Ali Alizada:</strong> led the teaching, kept the students engaged and answered questions</li>
+        </ul>
+
+        <ul class="video-links">
+          <li><a href="https://youtu.be/AwZNYJg_BQw" target="_blank" rel="noopener">Watch on YouTube</a></li>
+          <li><a href="https://vimeo.com/1252953252" target="_blank" rel="noopener">Watch on Vimeo</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ========== PROJECT 3 ========== -->
+    <article class="project" id="project-3">
+      <figure class="project-media">
+        <!-- Replace this div with: <img src="images/project3.jpg" alt="Describe what the photo shows"> -->
+        <div class="photo-slot photo-slot--wide" role="img" aria-label="Project 3 photo placeholder">
+          <span>Project 3 photo or screenshot</span>
+          <code>images/project3.jpg</code>
+        </div>
+      </figure>
+      <div class="project-body">
+        <p class="eyebrow">Project 3 &middot; Robotics</p>
+        <h2>Line-following robot</h2>
+        <p>We programmed a robot to follow a black line using one colour sensor (port 3) and two motors (B and C). Before each run it calibrates on the white surface and then on the black tape, with prompts in Azerbaijani on the robot's screen. It then follows the right edge of the line with a PD (proportional-derivative) controller, drives straight across thick black patches, and stops when the line ends.</p>
+        <p class="result">Result: line following worked. As instructed, we did not run it on the complex path.</p>
+
+        <h3>My part</h3>
+        <ul>
+          <li>Booked the lab and coordinated the team</li>
+          <li>Wrote the robot's code, with Selin reviewing it and helping write it</li>
+          <li>Fixed malfunctions during testing</li>
+        </ul>
+
+        <h3>Team</h3>
+        <ul>
+          <li><strong>Selin Rahimli:</strong> reviewed the code, helped write it, helped test the robot</li>
+          <li><strong>Retaj Said:</strong> edited the final video showing the build and the testing</li>
+          <li><strong>Ali Alizada:</strong> wrote the script, recorded the voiceover explaining the code and the test steps, uploaded the video</li>
+        </ul>
+
+        <figure>
+          <pre><code>let error = norm - TARGET
+let derivative = error - lastError
+let turn = KP * error + KD * derivative
+turn = Math.max(-MAX_TURN, Math.min(MAX_TURN, turn))
+let speed = BASE_SPEED - Math.abs(turn) * 0.35
+speed = Math.max(12, speed)
+let leftSpeed = Math.max(-100, Math.min(100, speed - turn))
+let rightSpeed = Math.max(-100, Math.min(100, speed + turn))
+motors.largeB.run(leftSpeed)
+motors.largeC.run(rightSpeed)
+lastError = error</code></pre>
+          <figcaption>Steering step from our code: the PD controller turns the sensor reading into left and right motor speeds.</figcaption>
+        </figure>
+
+        <ul class="video-links">
+          <li><a href="https://www.youtube.com/watch?v=rRY03Cr4wDE" target="_blank" rel="noopener">Watch on YouTube</a></li>
+          <li><a href="https://vimeo.com/1250862951" target="_blank" rel="noopener">Watch on Vimeo</a></li>
+        </ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Mahammad Hajili &middot; Built for SITE 1101</p>
+      <ul class="footer-links">
+        <li>
+          <!-- REPO LINK: replace REPO-NAME with the exact repository name -->
+          <a class="icon-link" href="https://github.com/ByMaqa/REPO-NAME" target="_blank" rel="noopener" aria-label="Source code of this website on GitHub">
+            <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="5" r="2.5"/>
+              <circle cx="6" cy="19" r="2.5"/>
+              <circle cx="18" cy="7" r="2.5"/>
+              <path d="M6 7.5v9"/>
+              <path d="M18 9.5c0 4-3 6-12 7"/>
+            </svg>
+            <span>Website repo</span>
+          </a>
+        </li>
+        <li><a href="https://github.com/ByMaqa" target="_blank" rel="noopener">github.com/ByMaqa</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
