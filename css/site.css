@@ -468,3 +468,267 @@ figcaption {
     padding: 1.1rem;
   }
 }
+
+/* ==========================================================
+   Skill map (About page)
+   Without JS: a readable list. With JS (.is-ready): note buttons,
+   progress bar and completion box, driven by js/about.js
+   ========================================================== */
+.skill-map {
+  --stage-text: #e8eaed;
+  --stage-muted: #a9b4bd;
+  --stage-accent: #5fd4c8;
+  --hit: #ff7aa2;
+  --note-size: 44px;
+
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  color: var(--stage-text);
+  transition: border-color 0.3s;
+}
+
+.skill-map a {
+  color: var(--stage-accent);
+}
+
+.skill-map a:hover {
+  color: #fff;
+}
+
+.skill-map :focus-visible {
+  outline-color: var(--stage-accent);
+}
+
+/* ----- HUD: hint, progress bar, status ----- */
+.skill-hint {
+  font-size: 0.9rem;
+  color: var(--stage-muted);
+}
+
+.skill-progress {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.skill-progress-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--stage-accent), var(--hit));
+  transition: width 0.4s ease-out;
+}
+
+.skill-status {
+  margin: 0.5rem 0 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ----- Track: a dashed "lane" with notes on it ----- */
+.skill-track {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-track::before {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: calc(0.5rem + var(--note-size) / 2 - 2px);
+  width: 4px;
+  background: repeating-linear-gradient(to bottom, var(--stage-muted) 0 10px, transparent 10px 20px);
+  opacity: 0.5;
+}
+
+.skill-map.is-ready .skill-track::before {
+  animation: lane-scroll 1.2s linear infinite;
+}
+
+.checkpoint {
+  position: relative;
+}
+
+.checkpoint-title {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0.5rem;
+  font-size: 1.15rem;
+}
+
+.note {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--note-size);
+  height: var(--note-size);
+  border: 3px solid var(--stage-accent);
+  border-radius: 50%;
+  background: var(--code-bg);
+  color: var(--stage-accent);
+  font-weight: 800;
+  transition: background 0.2s, color 0.2s;
+}
+
+.checkpoint-panel {
+  padding: 0 0.5rem 1rem calc(0.5rem + var(--note-size) + 0.9rem);
+  color: var(--stage-text);
+}
+
+.checkpoint-panel p {
+  margin-bottom: 0.5rem;
+}
+
+/* ----- Enhanced (JS) state ----- */
+.skill-map.is-ready .checkpoint-title {
+  padding: 0;
+}
+
+.note-button {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.note-button:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* chevron that flips when a checkpoint is open */
+.note-button::after {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-left: auto;
+  border-right: 2px solid var(--stage-muted);
+  border-bottom: 2px solid var(--stage-muted);
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.note-button[aria-expanded="true"]::after {
+  transform: rotate(-135deg);
+}
+
+.cleared-tag {
+  display: none;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(95, 212, 200, 0.15);
+  color: var(--stage-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.checkpoint.is-cleared .cleared-tag {
+  display: inline-block;
+}
+
+.checkpoint.is-cleared .note {
+  background: var(--stage-accent);
+  color: var(--code-bg);
+}
+
+/* next note to hit pulses on the beat */
+.checkpoint.is-next .note {
+  animation: beat 1.2s ease-in-out infinite;
+}
+
+/* ring burst when a note is hit */
+.checkpoint.is-hit .note::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 3px solid var(--hit);
+  border-radius: 50%;
+  animation: hit-ring 0.5s ease-out forwards;
+}
+
+/* ----- Completion ----- */
+.skill-map.is-complete {
+  border-color: var(--stage-accent);
+}
+
+.skill-complete {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border: 2px dashed var(--hit);
+  border-radius: var(--radius);
+}
+
+.skill-complete-title {
+  margin-bottom: 0.25rem;
+  color: var(--hit);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.skill-map .button-outline {
+  border-color: var(--stage-accent);
+  color: var(--stage-accent);
+}
+
+.skill-map .button-outline:hover {
+  background: var(--stage-accent);
+  color: var(--code-bg);
+}
+
+/* ----- Animations ----- */
+@keyframes lane-scroll {
+  from { background-position: 0 0; }
+  to { background-position: 0 20px; }
+}
+
+@keyframes beat {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(95, 212, 200, 0.6); }
+  50% { box-shadow: 0 0 0 8px rgba(95, 212, 200, 0); }
+}
+
+@keyframes hit-ring {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(1.8); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-map *,
+  .skill-map *::before,
+  .skill-map *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .skill-map {
+    --note-size: 38px;
+    padding: 1rem 0.75rem;
+  }
+
+  .checkpoint-title {
+    font-size: 1.05rem;
+  }
+}
