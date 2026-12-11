@@ -1,0 +1,470 @@
+/* ==========================================================
+   site.css: shared styles for every page
+   Sections: variables, base, layout, header/nav, home,
+   photo placeholders, TODO notes, about, projects, footer,
+   responsive
+   ========================================================== */
+
+/* ---------- Variables ---------- */
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --text: #1d2327;
+  --muted: #56616b;
+  --accent: #0b6e69;
+  --accent-dark: #084f4b;
+  --border: #dcdad3;
+  --todo-bg: #fff4c2;
+  --todo-border: #d9a400;
+  --todo-text: #4a3b00;
+  --code-bg: #1d2327;
+  --code-text: #e8eaed;
+  --radius: 10px;
+  --max-width: 1040px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5em;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: -999px;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: var(--text);
+  color: #fff;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  left: 1rem;
+}
+
+.page-intro {
+  padding: 2.5rem 0 1rem;
+}
+
+.section {
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.lead {
+  max-width: 60ch;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.eyebrow {
+  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.brand {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  display: block;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  background: var(--bg);
+}
+
+.nav-links a[aria-current="page"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ---------- Home ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  padding: 3.5rem 0 2.5rem;
+}
+
+.profile-photo,
+.hero .photo-slot {
+  width: 260px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+  color: #fff;
+}
+
+.button-outline {
+  background: transparent;
+  color: var(--accent);
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.highlights li {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.highlights strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+/* ---------- Photo placeholders (remove once real photos are in) ---------- */
+.photo-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1rem;
+  border: 2px dashed var(--muted);
+  background: repeating-linear-gradient(45deg, #eceae4, #eceae4 10px, #e4e1d9 10px, #e4e1d9 20px);
+  color: var(--muted);
+  font-weight: 600;
+  text-align: center;
+}
+
+.photo-slot code {
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.photo-slot--wide {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+}
+
+/* ---------- TODO notes (all must be gone before submitting) ---------- */
+.todo {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--todo-border);
+  border-radius: 6px;
+  background: var(--todo-bg);
+  color: var(--todo-text);
+  font-size: 0.95rem;
+}
+
+.todo::before {
+  content: "TODO: ";
+  font-weight: 700;
+}
+
+/* ---------- About ---------- */
+.prose {
+  max-width: 70ch;
+}
+
+.prose ul {
+  padding-left: 1.25rem;
+}
+
+.prose li {
+  margin-bottom: 0.4rem;
+}
+
+/* ---------- Projects ---------- */
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 2rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.project-media img {
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+.project h3 {
+  margin-top: 1.25rem;
+}
+
+.project ul {
+  margin: 0 0 1em;
+  padding-left: 1.25rem;
+}
+
+.project li {
+  margin-bottom: 0.3rem;
+}
+
+.project-meta {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.result {
+  font-weight: 600;
+}
+
+.project pre {
+  margin: 1.25rem 0 0;
+  padding: 1rem;
+  overflow-x: auto;
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  color: var(--code-text);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.project .video-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.video-links a {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.video-links a:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 3rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 1.5rem;
+    padding-top: 2rem;
+    text-align: center;
+  }
+
+  .profile-photo,
+  .hero .photo-slot {
+    width: 180px;
+  }
+
+  .hero .button-row {
+    justify-content: center;
+  }
+
+  .hero .todo {
+    text-align: left;
+  }
+
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.1rem;
+  }
+}
